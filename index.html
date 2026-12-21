@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Kenangan Smart Route</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>Kopi Kenangan Smart Route</h1><p>Sistem Pencarian Rute Terpendek dan Terjauh Kedai Kopi Kenangan Kabupaten Tangerang</p></header>
+<nav><a href="#beranda">Beranda</a><a href="#peta">Peta Lokasi</a><a href="#graf">Graf Berbobot</a><a href="#pendek">Rute Terpendek</a><a href="#jauh">Rute Terjauh</a><a href="#banding">Perbandingan</a><a href="#verifikasi">Verifikasi</a><a href="#validasi">Validasi</a><a href="#tentang">Tentang Algoritma</a></nav>
+<div class="pilih">
+ <label>Titik asal<select id="asal"></select></label>
+ <label>Titik tujuan<select id="tujuan"></select></label>
+ <button class="hijau" data-mode="pendek" data-go="pendek">Cari Rute Terpendek</button>
+ <button class="merah" data-mode="jauh" data-go="jauh">Cari Rute Terjauh</button>
+ <button id="lokasi">Lihat Lokasi di Google Maps</button>
+ <a class="btn" id="arah" target="_blank" rel="noopener">Petunjuk Arah</a>
+</div>
+<main>
+<section id="beranda"><h2>14 kedai, 16 jalur penghubung</h2><p>Pilih titik asal dan tujuan di atas, atau ketuk nama lokasi. Jarak dan waktu adalah estimasi model PowerPoint, bukan hasil pengukuran perjalanan.</p><div id="daftar"></div></section>
+<section id="peta"><h2>Peta Lokasi</h2><p id="koord"></p><p><button class="hijau" data-mode="pendek">Terpendek</button> <button class="merah" data-mode="jauh">Terjauh</button> <button class="oranye" data-mode="alt">Alternatif (terpendek ke-2)</button></p><div id="map"></div></section>
+<section id="graf"><h2>Graf Berbobot</h2><p><button class="hijau" data-mode="pendek">Terpendek</button> <button class="merah" data-mode="jauh">Terjauh</button> <button class="oranye" data-mode="alt">Alternatif (terpendek ke-2)</button></p><div id="graf-isi"></div></section>
+<section id="pendek"><div id="pendek-isi"></div></section>
+<section id="jauh"><div id="jauh-isi"></div></section>
+<section id="banding"><h2>Perbandingan Rute</h2><div id="banding-isi"></div></section>
+<section id="verifikasi"><h2>Verifikasi</h2><div id="verifikasi-isi"></div></section>
+<section id="validasi"><h2>Validasi</h2><div id="validasi-isi"></div></section>
+<section id="tentang"><h2>Tentang Algoritma</h2>
+<h3>Dijkstra</h3><p>Mencari jarak terpendek dari satu asal pada graf berbobot positif dengan menetapkan simpul terdekat satu per satu.</p>
+<h3>Bellman-Ford</h3><p>Merelaksasi semua sisi berulang kali (|V|−1 kali). Dipakai sebagai pembanding independen.</p>
+<h3>DFS dengan backtracking</h3><p>Menelusuri semua lintasan sederhana, mundur saat buntu, lalu menyimpan yang terpanjang. Dijkstra tidak bisa dipakai untuk masalah ini.</p></section>
+</main>
+<dialog id="modal"><div id="detail"></div></dialog>
+<footer>Sumber data: MAPPING KE GRAF.pptx, Latasya Dewi Ramadhani (A12.2026.07441).</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="js/graph.js"></script><script src="js/dijkstra.js"></script><script src="js/longest-path.js"></script><script src="js/validation.js"></script><script src="js/app.js"></script>
+</body>
+</html>
